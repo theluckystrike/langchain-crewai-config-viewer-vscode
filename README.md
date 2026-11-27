@@ -8,8 +8,7 @@ Inspect `langgraph.json`, `agents.yaml`, `tasks.yaml` and `crew.yaml` in VS Code
 
 - `langgraph.json` deployment manifests (`graphs`, `dependencies`, `env`, `python_version`, `store`, `checkpointer`, `http` CORS and `auth` paths).
 - `agents.yaml` and `agents.yml` CrewAI agent specs (`role`, `goal`, `backstory`, `llm`, `model`, `temperature`, `tools`, `allow_delegation`, `max_iter`, `max_rpm`, `verbose`).
-- `tasks.yaml` and `tasks.yml` CrewAI task specs (`description`, `expected_output`, `agent`, `tools`, `context`, `async_execution`, `output_file`).
-- `crew.yaml` and `crew.yml` crew orchestration files (`process`, `agents`, `tasks`, `manager_llm`, `memory`, `planning`, `verbose`).
+- `tasks.yaml`, `tasks.yml`, `crew.yaml` and `crew.yml` CrewAI task and crew orchestration specs (`description`, `expected_output`, `agent`, `tools`, `context`, `process`, `manager_llm`, `memory`, `planning`).
 - Any matching file via the Command Palette or Explorer context menu (Open in AI Agent & LangGraph Viewer).
 - Nothing to install, no Python or LangGraph CLI invoked, no cloud or network calls.
 
