@@ -1,0 +1,16 @@
+analyze_architecture:
+  description: Inspect the local repository docs and list all external tool integrations.
+  expected_output: Structured Markdown report with risk ratings per integration.
+  agent: research_analyst
+  tools:
+    - doc_search
+
+patch_regressions:
+  description: Fix any failing tests identified in the analysis report.
+  expected_output: Verified git diff with passing unit test output.
+  agent: code_executor
+  context:
+    - analyze_architecture
+  tools:
+    - code_interpreter
+    - git_diff

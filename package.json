@@ -1,0 +1,329 @@
+{
+  "name": "zovo-langchain-crewai-config-viewer",
+  "displayName": "AI Agent & LangGraph Viewer",
+  "description": "Inspect langgraph.json, agents.yaml, tasks.yaml and crew.yaml offline in VS Code: agent-to-tool graph, model/provider/temperature summary, and hardcoded API key & prompt hygiene audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/langchain-crewai-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/langchain-crewai-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/langchain-crewai-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "langgraph",
+    "langchain",
+    "crewai",
+    "ai-agents",
+    "agents-yaml",
+    "tasks-yaml",
+    "llm",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-agentview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-agentview.viewer",
+        "displayName": "AI Agent & LangGraph Viewer",
+        "selector": [
+          {
+            "filenamePattern": "langgraph.json"
+          },
+          {
+            "filenamePattern": "agents.yaml"
+          },
+          {
+            "filenamePattern": "agents.yml"
+          },
+          {
+            "filenamePattern": "tasks.yaml"
+          },
+          {
+            "filenamePattern": "tasks.yml"
+          },
+          {
+            "filenamePattern": "crew.yaml"
+          },
+          {
+            "filenamePattern": "crew.yml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoAgentview.openWith",
+        "title": "Open in AI Agent & LangGraph Viewer",
+        "category": "AI Agent & LangGraph Viewer",
+        "icon": "$(hubot)"
+      },
+      {
+        "command": "zovoAgentview.openSample",
+        "title": "Open the Sample CrewAI Agents Config",
+        "category": "AI Agent & LangGraph Viewer"
+      },
+      {
+        "command": "zovoAgentview.openWalkthrough",
+        "title": "Get Started",
+        "category": "AI Agent & LangGraph Viewer"
+      },
+      {
+        "command": "zovoAgentview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "AI Agent & LangGraph Viewer"
+      },
+      {
+        "command": "zovoAgentview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "AI Agent & LangGraph Viewer"
+      },
+      {
+        "command": "zovoAgentview.auditAgentConfig",
+        "title": "Audit AI agent & LangGraph security (Pro, 1 free try)",
+        "category": "AI Agent & LangGraph Viewer"
+      },
+      {
+        "command": "zovoAgentview.diffAgentConfigs",
+        "title": "Compare two AI agent or LangGraph configs (Pro, 1 free try)",
+        "category": "AI Agent & LangGraph Viewer"
+      },
+      {
+        "command": "zovoAgentview.exportAgentInventory",
+        "title": "Export AI agent & tool graph inventory (Pro, 1 free try)",
+        "category": "AI Agent & LangGraph Viewer"
+      },
+      {
+        "command": "zovoAgentview.zovoPro.auditAgentConfig",
+        "title": "Zovo Pro: Audit AI agent & LangGraph security"
+      },
+      {
+        "command": "zovoAgentview.zovoPro.diffAgentConfigs",
+        "title": "Zovo Pro: Compare two AI agent or LangGraph configs"
+      },
+      {
+        "command": "zovoAgentview.zovoPro.exportAgentInventory",
+        "title": "Zovo Pro: Export AI agent & tool graph inventory"
+      },
+      {
+        "command": "zovoAgentview.zovoTitle.auditAgentConfig",
+        "title": "Zovo Pro: Audit AI agent & LangGraph security"
+      },
+      {
+        "command": "zovoAgentview.zovoTitle.diffAgentConfigs",
+        "title": "Zovo Pro: Compare two AI agent or LangGraph configs"
+      },
+      {
+        "command": "zovoAgentview.zovoTitle.exportAgentInventory",
+        "title": "Zovo Pro: Export AI agent & tool graph inventory"
+      },
+      {
+        "command": "zovoAgentview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoAgentview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoAgentview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoAgentview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoAgentview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoAgentview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoAgentview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoAgentview.zovoTitle.auditAgentConfig",
+          "when": "activeCustomEditorId == 'zovo-agentview.viewer' && config.zovoAgentview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoAgentview.zovoTitle.diffAgentConfigs",
+          "when": "activeCustomEditorId == 'zovo-agentview.viewer' && config.zovoAgentview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoAgentview.zovoTitle.exportAgentInventory",
+          "when": "activeCustomEditorId == 'zovo-agentview.viewer' && config.zovoAgentview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoAgentview.openWith",
+          "when": "resourceFilename =~ /^(langgraph\\.json|(agents|tasks|crew)\\.ya?ml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoAgentview.zovoPro.auditAgentConfig",
+          "when": "resourceFilename =~ /^(langgraph\\.json|(agents|tasks|crew)\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoAgentview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoAgentview.zovoPro.diffAgentConfigs",
+          "when": "resourceFilename =~ /^(langgraph\\.json|(agents|tasks|crew)\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoAgentview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoAgentview.zovoPro.exportAgentInventory",
+          "when": "resourceFilename =~ /^(langgraph\\.json|(agents|tasks|crew)\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoAgentview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoAgentview.auditAgentConfig",
+          "when": "config.zovoAgentview.showProTools"
+        },
+        {
+          "command": "zovoAgentview.diffAgentConfigs",
+          "when": "config.zovoAgentview.showProTools"
+        },
+        {
+          "command": "zovoAgentview.exportAgentInventory",
+          "when": "config.zovoAgentview.showProTools"
+        },
+        {
+          "command": "zovoAgentview.zovoPro.auditAgentConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoAgentview.zovoPro.diffAgentConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoAgentview.zovoPro.exportAgentInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoAgentview.zovoTitle.auditAgentConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoAgentview.zovoTitle.diffAgentConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoAgentview.zovoTitle.exportAgentInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Agent & LangGraph Viewer",
+      "properties": {
+        "zovoAgentview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "LangGraph and CrewAI config files up to this size open in AI Agent & LangGraph Viewer."
+        },
+        "zovoAgentview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed agents, graphs, tasks and parameters shown on one page."
+        },
+        "zovoAgentview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoAgentview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 AI agent configs open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoAgentview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.agentview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoAgentview.start",
+        "title": "Get started with AI Agent & LangGraph Viewer",
+        "description": "Inspect langgraph.json, agents.yaml, tasks.yaml and crew.yaml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an AI agent or LangGraph config",
+            "description": "Click any langgraph.json, agents.yaml, tasks.yaml or crew.yaml file in the Explorer, or run Open in AI Agent & LangGraph Viewer.\n[Open the sample CrewAI agents config](command:zovoAgentview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An agents.yaml file open in the viewer showing the agent-to-tool graph, model and temperature summary, and hardcoded API key and prompt hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoAgentview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

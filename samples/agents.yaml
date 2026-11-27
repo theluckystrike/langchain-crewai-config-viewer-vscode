@@ -1,0 +1,38 @@
+research_analyst:
+  role: Senior AI Research Analyst
+  goal: Synthesize architecture trade-offs and security findings from local design docs
+  backstory: >
+    You are a staff engineer who reviews distributed systems and AI agent pipelines
+    with strict attention to reproducibility and cost limits.
+  llm: anthropic/claude-3-7-sonnet
+  temperature: 0.2
+  max_iter: 12
+  max_rpm: 30
+  allow_delegation: false
+  verbose: true
+  tools:
+    - doc_search
+    - citation_checker
+
+code_executor:
+  role: Automated Remediation Engineer
+  goal: Patch failing unit tests and verify fixes in a sandbox
+  backstory: >
+    You apply minimal patches and run test suites to verify regressions are resolved.
+  llm: gpt-4o
+  temperature: 1.3
+  allow_delegation: true
+  tools:
+    - code_interpreter
+    - git_diff
+
+summary_writer:
+  role: Release Notes Writer
+  goal: Draft concise release summaries from verified findings
+  backstory: Short
+  llm: gemini-2.5-pro
+  temperature: 0.4
+  max_iter: 8
+  allow_delegation: false
+  tools:
+    - markdown_formatter

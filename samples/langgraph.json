@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    ".",
+    "langchain_openai>=0.2.0",
+    "langgraph-checkpoint-postgres>=2.0.0"
+  ],
+  "graphs": {
+    "triage_agent": "./src/graphs/triage.py:graph",
+    "rag_router": "./src/graphs/rag_router.py:compiled_graph"
+  },
+  "env": ".env",
+  "python_version": "3.12",
+  "store": {
+    "index": {
+      "embed": "openai:text-embedding-3-small",
+      "dims": 1536
+    }
+  },
+  "http": {
+    "cors": {
+      "allow_origins": ["*"]
+    }
+  }
+}
